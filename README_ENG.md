@@ -1,6 +1,6 @@
 # Multi-user RAG assistant
 
-[English](README_ENG.md) · [Русский](README.md) · [English PDF](README_ENG.pdf) · [PDF на русском](README.pdf)
+[English](/README_ENG.md) · [Русский](/README.md) · [English (PDF)](/README_ENG.pdf) · [Русский (PDF)](/README.pdf)
 
 Users upload documents to a personal library and ask questions in the browser. The assistant retrieves relevant passages, passes them to a local model and shows the source page so the reader can check the answer.
 
@@ -33,7 +33,7 @@ flowchart TD
 
 Search all ready documents in your library or select individual files. With no selection and no ready documents, the assistant opens a general chat with the local model.
 
-[Backend](backend/app/launcher.py) · [API](backend/app/main.py) · [Frontend](frontend/src/app.js)
+[Backend](/backend/app/launcher.py) · [API](/backend/app/main.py) · [Frontend](/frontend/src/app.js)
 
 <a id="section-2"></a>
 
@@ -41,7 +41,7 @@ Search all ready documents in your library or select individual files. With no s
 
 Open the evidence panel for an answer. In this example, a question about the annual budget is linked to a passage on page 1 of budget-evidence.txt. The screenshot shows the Russian interface.
 
-![The right panel shows the file, page and exact quotation: “The annual budget is 100 euros.”](docs/images/answer-evidence.png)
+![The right panel shows the file, page and exact quotation: “The annual budget is 100 euros.”](/docs/images/answer-evidence.png)
 
 | Action | What to look for |
 | --- | --- |
@@ -49,7 +49,7 @@ Open the evidence panel for an answer. In this example, a question about the ann
 | 2. Ask a question | Open a conversation, choose sources and send a question. You can stop generation while an answer is in progress. |
 | 3. Check a citation | In the evidence panel, match the citation number, file name, page and saved passage. The source record shows which passages reached the model. |
 
-[UI](frontend/src/conversations.js) · [Library](frontend/src/documents.js)
+[UI](/frontend/src/conversations.js) · [Library](/frontend/src/documents.js)
 
 <a id="section-3"></a>
 
@@ -84,7 +84,7 @@ flowchart LR
 
 The owner checks the text against the original and submits a correction. The worker indexes a new revision and switches the published version after processing succeeds.
 
-[Worker](backend/app/document_worker.py) · [OCR](backend/app/ocr.py) · [Limits](backend/config/documents.toml)
+[Worker](/backend/app/document_worker.py) · [OCR](/backend/app/ocr.py) · [Limits](/backend/config/documents.toml)
 
 <a id="section-4"></a>
 
@@ -119,7 +119,7 @@ flowchart LR
 
 found records retrieved passages and passed records those included in the prompt. The marker [source:1] points to the first included passage. Its citation carries the revision, page, offsets and text. If no passage fits or qualifies in document mode, the record flags insufficient evidence.
 
-[RAG](backend/app/rag.py) · [SQL](backend/app/sources.py) · [TOML](backend/config/runtime.toml)
+[RAG](/backend/app/rag.py) · [SQL](/backend/app/sources.py) · [TOML](/backend/config/runtime.toml)
 
 <a id="section-5"></a>
 
@@ -151,7 +151,7 @@ flowchart LR
 | source_pages, source_chunks | Page, passage type, text, coordinates and vector. Full page text and OCR regions live in document_page_texts. |
 | requests, messages, events | Questions, answers, source records and events for the tab. LangGraph stores checkpoints in the same database. |
 
-[SQLAlchemy models](backend/app/models) · [Alembic](backend/migrations/versions)
+[SQLAlchemy models](/backend/app/models) · [Alembic](/backend/migrations/versions)
 
 <a id="section-6"></a>
 
@@ -201,7 +201,7 @@ flowchart LR
 
 Total of 4.15 GB in the manifest, including projectors and tokenizer. GB = 10⁹ bytes.
 
-[Manifest](backend/config/models.toml) · [SMTP / SQL](backend/config/service.local.example.toml)
+[Manifest](/backend/config/models.toml) · [SMTP / SQL](/backend/config/service.local.example.toml)
 
 <a id="section-7"></a>
 
@@ -232,7 +232,7 @@ The application has two entry points. The backend launches the API and workers. 
 | Configure an installation | service.local.toml in backend/config sets the database, SMTP and paths. Its counterpart in frontend/config sets public addresses. |
 | Find tests | backend/tests/browser covers UI interactions, integration covers end-to-end scenarios, and runtime exercises model execution. |
 
-[Backend](backend) · [Frontend](frontend) · [Tests](backend/tests)
+[Backend](/backend) · [Frontend](/frontend) · [Tests](/backend/tests)
 
 <a id="section-8"></a>
 
@@ -270,4 +270,4 @@ python3 frontend/main.py
 
 Open http://127.0.0.1:8080, register and verify your email. Upload a short TXT containing a known fact, wait until it is ready and ask about that fact. Check the page and quotation in the evidence panel. Public API settings are available at http://127.0.0.1:8000/api/public-settings.
 
-[Bootstrap](backend/bootstrap.py) · [Config template](backend/config/service.local.example.toml) · [Models](backend/prepare_models.py)
+[Bootstrap](/backend/bootstrap.py) · [Config template](/backend/config/service.local.example.toml) · [Models](/backend/prepare_models.py)
